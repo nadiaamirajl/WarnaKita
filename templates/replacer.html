@@ -1,30 +1,69 @@
 {% extends "base.html" %}
-{% block title %}Color Replacer — WarnaBantu{% endblock %}
+{% block title %}Color Replacer — WarnaKita{% endblock %}
 {% block content %}
 <section class="page-intro">
-  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
-  <div class="page-title-row"><span class="page-icon icon-orange">⇄</span><div><div class="eyebrow">TOOL 04</div><h1>Color Replacer</h1></div></div>
-  <p>Ganti warna tertentu pada gambar dengan warna pilihan agar elemen visual lebih mudah dibedakan.</p>
+  <a class="back-link" href="{{ url_for('home') }}">← Kembali ke Home</a>
+  <div class="page-title-row">
+    <span class="page-icon icon-orange"><img src="{{ url_for('static', filename='images/wb_replacer.webp') }}" alt=""></span>
+    <div><div class="eyebrow">TOOL 04</div><h1>Color Replacer</h1></div>
+  </div>
+  <p>Ganti warna tertentu pada gambar dengan warna yang lebih sesuai.</p>
 </section>
-<form class="workspace" method="post" enctype="multipart/form-data">
+
+<form class="workspace replacer-layout" method="post" enctype="multipart/form-data">
   <section class="surface-card">
-    <div class="card-heading"><div><h2>Replacement settings</h2><p>Upload gambar dan tentukan warna yang ingin diganti.</p></div><span class="step-tag">STEP 01</span></div>
-    <label class="field-label" for="image-upload">Upload image</label>
-    <input class="file-input" id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg" required>
+    <div class="card-heading">
+      <div><h2>Pengaturan penggantian</h2><p>Atur warna awal dan warna pengganti.</p></div>
+      <span class="step-tag">LANGKAH 01</span>
+    </div>
+
+    <label class="upload-zone compact-upload replacer-upload" for="image-upload">
+      <span class="upload-action">↑ Unggah gambar</span>
+      <span>Atau gunakan gambar contoh.</span>
+      <input id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg">
+    </label>
+
     <div class="replacement-controls">
-      <div><label class="field-label" for="old-color">Color to replace</label><div class="color-control"><input id="old-color" name="old_color" type="color" value="#E53935"><span id="old-hex">#E53935</span></div></div>
-      <div><label class="field-label" for="new-color">Replacement color</label><div class="color-control"><input id="new-color" name="new_color" type="color" value="#2457E6"><span id="new-hex">#2457E6</span></div></div>
+      <div>
+        <label class="field-label" for="old-color">Warna yang diganti</label>
+        <div class="color-control"><input id="old-color" name="old_color" type="color" value="#E87569"><span id="old-hex">#E87569</span></div>
+      </div>
+      <div>
+        <label class="field-label" for="new-color">Warna pengganti</label>
+        <div class="color-control"><input id="new-color" name="new_color" type="color" value="#6D91BD"><span id="new-hex">#6D91BD</span></div>
+      </div>
     </div>
-    <div class="tolerance-row"><label class="field-label" for="tolerance">Color tolerance <b id="tolerance-value">25</b></label><input id="tolerance" name="tolerance" type="range" min="0" max="100" value="25"></div>
-    <button class="btn btn-primary" type="submit">Replace color <span>→</span></button>
+
+    <div class="tolerance-row">
+      <label class="field-label" for="tolerance">Toleransi warna <b id="tolerance-value">55</b></label>
+      <input id="tolerance" name="tolerance" type="range" min="0" max="100" value="55">
+    </div>
+
+    <button class="btn btn-primary replacer-submit" type="submit">Ganti warna ↗</button>
   </section>
-  <section class="surface-card">
-    <div class="card-heading"><div><h2>Before &amp; after</h2><p>Preview perubahan warna pada gambar.</p></div><span class="step-tag">PREVIEW</span></div>
-    <div class="comparison-grid">
-      <div class="comparison-panel"><div class="comparison-label">Before <span>01</span></div><div class="comparison-image" id="before-preview"><div class="empty-preview"><span>▧</span><small>Original image</small></div></div></div>
-      <div class="comparison-panel"><div class="comparison-label">After <span>02</span></div><div class="comparison-image" id="after-preview"><div class="empty-preview"><span>⇄</span><small>Replacement result</small></div></div></div>
+
+  <section class="surface-card before-after-card">
+    <div class="card-heading">
+      <div><h2>Sebelum &amp; sesudah</h2><p>Lihat perubahan pada gambar.</p></div>
+      <span class="step-tag">PRATINJAU</span>
     </div>
-    <p class="helper-text">Hasil penggantian akan muncul setelah proses fitur dihubungkan ke backend.</p>
+
+    <div class="before-after-grid">
+      <div class="before-after-item">
+        <b>SEBELUM</b>
+        <div class="comparison-image small-comparison" id="before-preview">
+          <img src="{{ url_for('static', filename='images/sample-landscape.svg') }}" alt="Gambar sebelum penggantian warna">
+        </div>
+      </div>
+      <div class="before-after-item">
+        <b>SESUDAH</b>
+        <div class="comparison-image small-comparison" id="after-preview">
+          <img src="{{ url_for('static', filename='images/sample-landscape.svg') }}" alt="Pratinjau gambar sesudah penggantian warna">
+        </div>
+      </div>
+    </div>
+
+    <p class="download-placeholder">↓ Unduh hasil akan tersedia setelah pemrosesan diaktifkan.</p>
   </section>
 </form>
 {% endblock %}
