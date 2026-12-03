@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Palette Checker — WarnaBantu{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
+  <div class="page-title-row"><span class="page-icon icon-pink">▦</span><div><div class="eyebrow">TOOL 03</div><h1>Color Palette Checker</h1></div></div>
+  <p>Evaluasi apakah kombinasi warna berpotensi sulit dibedakan oleh penyandang buta warna.</p>
+</section>
+<form class="workspace palette-layout" method="post">
+  <section class="surface-card">
+    <div class="card-heading"><div><h2>Your color palette</h2><p>Pilih 2–6 warna yang ingin dianalisis.</p></div><span class="step-tag">STEP 01</span></div>
+    <div class="palette-inputs" id="palette-inputs">
+      {% for color in ['#E53935','#43A047','#1E88E5','#FDD835'] %}
+      <div class="palette-input"><input type="color" name="colors" value="{{ color }}" aria-label="Choose a palette color"><span class="hex-label">{{ color }}</span></div>
+      {% endfor %}
+    </div>
+    <button type="button" class="btn btn-secondary btn-small" id="add-color">＋ Add color</button>
+    <div class="divider"></div>
+    <label class="field-label" for="cvd-type">Simulation type</label>
+    <select id="cvd-type" name="cvd_type" class="select-control">
+      <option value="protanopia">Protanopia</option><option value="deuteranopia" selected>Deuteranopia</option><option value="tritanopia">Tritanopia</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Analyze palette <span>→</span></button>
+  </section>
+  <aside class="surface-card">
+    <div class="card-heading"><div><h2>Analysis result</h2><p>Potentially confusing color pairs.</p></div><span class="result-status">● Preview</span></div>
+    <div class="analysis-empty" id="palette-empty"><span class="analysis-icon">⌁</span><b>Ready to analyze</b><small>Choose your colors, then run the analysis.</small></div>
+    <div class="analysis-example">
+      <div class="analysis-row"><div class="pair-swatches"><i style="background:#E53935"></i><i style="background:#43A047"></i></div><div class="pair-info"><b>Red &amp; Green</b><small>Example pair</small></div><span class="status-pill warning">Check pair</span></div>
+      <div class="analysis-row"><div class="pair-swatches"><i style="background:#1E88E5"></i><i style="background:#FDD835"></i></div><div class="pair-info"><b>Blue &amp; Yellow</b><small>Example pair</small></div><span class="status-pill good">Compare</span></div>
+    </div>
+    <p class="helper-text">Contoh tampilan hasil. Status sebenarnya akan dihitung berdasarkan warna yang kamu pilih.</p>
+  </aside>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/palette_checker.js') }}"></script>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Color Identifier — WarnaBantu{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
+  <div class="page-title-row"><span class="page-icon icon-purple">⌖</span><div><div class="eyebrow">TOOL 01</div><h1>Color Identifier</h1></div></div>
+  <p>Klik bagian pada gambar untuk mengetahui nama warna, nilai RGB, dan HEX.</p>
+</section>
+<form class="workspace two-column" method="post" enctype="multipart/form-data">
+  <section class="surface-card">
+    <div class="card-heading"><div><h2>Choose an image</h2><p>Upload gambar, lalu klik area yang ingin diperiksa.</p></div><span class="step-tag">STEP 01</span></div>
+    <label class="upload-zone" for="image-upload">
+      <span class="upload-symbol">↑</span><strong>Upload your image</strong><span>PNG, JPG or JPEG · Max 5 MB</span>
+      <input id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg" required>
+      <span class="btn btn-secondary btn-small">Choose image</span>
+    </label>
+    <div class="image-stage" id="identifier-stage"><div class="empty-preview"><span>▧</span><b>Your image preview</b><small>Preview akan muncul di sini setelah upload.</small></div><canvas id="identifier-canvas" hidden></canvas></div>
+    <input type="hidden" name="x" id="pixel-x"><input type="hidden" name="y" id="pixel-y">
+    <p class="helper-text">Tip: klik langsung pada gambar untuk memilih warna yang ingin diketahui.</p>
+  </section>
+  <aside class="surface-card result-card">
+    <div class="card-heading"><div><h2>Color result</h2><p>Informasi warna yang dipilih.</p></div><span class="result-status">● Ready</span></div>
+    <div class="color-result-empty" id="identifier-empty"><span class="large-swatch"></span><b>No color selected yet</b><small>Upload gambar dan klik salah satu piksel.</small></div>
+    <div class="color-result" id="identifier-result" hidden>
+      <div class="selected-color"><span class="large-swatch" id="selected-swatch"></span><div><small>COLOR NAME</small><b id="color-name">Selected color</b></div></div>
+      <div class="value-row"><span>RGB</span><b id="color-rgb">—</b></div>
+      <div class="value-row"><span>HEX</span><b id="color-hex">—</b><button type="button" class="copy-btn" data-copy-target="color-hex">Copy</button></div>
+    </div>
+    <div class="info-tip"><span>✦</span><p>Color Identifier membaca warna dari piksel yang kamu pilih pada gambar.</p></div>
+  </aside>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/identifier.js') }}"></script>{% endblock %}

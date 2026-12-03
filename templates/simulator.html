@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}CVD Simulator — WarnaBantu{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
+  <div class="page-title-row"><span class="page-icon icon-blue">◉</span><div><div class="eyebrow">TOOL 02</div><h1>Color Blindness Simulator</h1></div></div>
+  <p>Lihat perkiraan bagaimana gambar terlihat dalam kondisi color vision deficiency tertentu.</p>
+</section>
+<form class="workspace" method="post" enctype="multipart/form-data">
+  <section class="surface-card">
+    <div class="card-heading"><div><h2>Simulation settings</h2><p>Upload gambar dan pilih jenis simulasi.</p></div><span class="step-tag">STEP 01</span></div>
+    <div class="control-row">
+      <label class="field-label" for="image-upload">Upload image</label>
+      <input class="file-input" id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg" required>
+      <label class="field-label" for="cvd-type">Simulation type</label>
+      <select id="cvd-type" name="cvd_type" class="select-control">
+        <option value="protanopia">Protanopia — red deficiency</option>
+        <option value="deuteranopia" selected>Deuteranopia — green deficiency</option>
+        <option value="tritanopia">Tritanopia — blue deficiency</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Run simulation <span>→</span></button>
+    </div>
+  </section>
+  <section class="surface-card">
+    <div class="card-heading"><div><h2>Image comparison</h2><p>Bandingkan gambar asli dengan hasil simulasi.</p></div><span class="step-tag">PREVIEW</span></div>
+    <div class="comparison-grid">
+      <div class="comparison-panel"><div class="comparison-label">Original image <span>01</span></div><div class="comparison-image" id="original-preview"><div class="empty-preview"><span>▧</span><small>Upload an image to preview</small></div></div></div>
+      <div class="comparison-panel"><div class="comparison-label">Simulated image <span>02</span></div><div class="comparison-image simulated-placeholder" id="simulated-preview"><div class="empty-preview"><span>◉</span><small>Simulation result will appear here</small></div></div></div>
+    </div>
+    <p class="helper-text">Hasil simulasi merupakan perkiraan visual, bukan representasi yang sama untuk setiap individu.</p>
+  </section>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>{% endblock %}

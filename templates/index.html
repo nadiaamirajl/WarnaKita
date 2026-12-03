@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}WarnaBantu — Color Accessibility Toolkit{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> COLOR ACCESSIBILITY TOOLKIT</div>
+    <h1>See colors<br><span>differently.</span></h1>
+    <p>Berbagai tools untuk membantu meningkatkan aksesibilitas warna pada media digital, khususnya bagi penyandang buta warna (CVD).</p>
+    <a class="btn btn-primary" href="#tools">Mulai gunakan <span>→</span></a>
+    <div class="hero-trust"><span class="trust-icon">✦</span> Simple tools for more inclusive visuals</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="art-window">
+      <div class="art-window-top"><span></span><span></span><span></span></div>
+      <div class="art-picture"><div class="art-sun"></div><div class="art-mountain mountain-a"></div><div class="art-mountain mountain-b"></div></div>
+      <div class="art-swatches"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="art-eye">◉</div>
+    <div class="floating-note"><span>●</span> Accessible colors</div>
+  </div>
+</section>
+
+<section class="tools-section" id="tools">
+  <div class="section-heading">
+    <div><div class="eyebrow">EXPLORE THE TOOLS</div><h2>What would you like to do?</h2></div>
+    <p>Empat tools sederhana untuk mengenali, mengevaluasi, dan mengolah warna.</p>
+  </div>
+  <div class="tool-grid">
+    <a class="tool-card" href="{{ url_for('identifier.page') }}">
+      <span class="tool-icon icon-purple">⌖</span><span class="tool-number">01</span>
+      <h3>Color Identifier</h3><p>Ketahui nama dan kode warna dari bagian gambar yang kamu pilih.</p><span class="tool-link">Open tool <b>↗</b></span>
+    </a>
+    <a class="tool-card" href="{{ url_for('simulator.page') }}">
+      <span class="tool-icon icon-blue">◉</span><span class="tool-number">02</span>
+      <h3>CVD Simulator</h3><p>Lihat perkiraan tampilan gambar bagi penyandang buta warna.</p><span class="tool-link">Open tool <b>↗</b></span>
+    </a>
+    <a class="tool-card" href="{{ url_for('palette_checker.page') }}">
+      <span class="tool-icon icon-pink">▦</span><span class="tool-number">03</span>
+      <h3>Palette Checker</h3><p>Evaluasi pasangan warna yang berpotensi sulit dibedakan.</p><span class="tool-link">Open tool <b>↗</b></span>
+    </a>
+    <a class="tool-card" href="{{ url_for('replacer.page') }}">
+      <span class="tool-icon icon-orange">⇄</span><span class="tool-number">04</span>
+      <h3>Color Replacer</h3><p>Ganti warna tertentu pada gambar dengan warna pilihanmu.</p><span class="tool-link">Open tool <b>↗</b></span>
+    </a>
+  </div>
+</section>
+<section class="bottom-callout"><div class="callout-mark">✳</div><div><h2>Better visuals, more inclusive experiences.</h2><p>WarnaBantu membantu membuat informasi visual lebih mudah dipahami oleh lebih banyak orang.</p></div></section>
+<p class="disclaimer">WarnaBantu merupakan prototype edukasi. Hasil simulasi dan analisis bukan diagnosis medis atau sertifikasi aksesibilitas.</p>
+{% endblock %}
