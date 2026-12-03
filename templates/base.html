@@ -3,21 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}WarnaBantu{% endblock %}</title>
+  <meta name="theme-color" content="#faf9f5">
+  <title>{% block title %}WarnaKita — Color Accessibility Toolkit{% endblock %}</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% if request.endpoint == 'home' %}home-page{% else %}tool-page{% endif %}">
   <header class="site-header">
-    <a class="brand" href="{{ url_for('home') }}">
-      <span class="brand-symbol"><i></i><i></i><i></i><i></i></span>
-      <span>WarnaBantu</span>
+    <a class="brand" href="{{ url_for('home') }}" aria-label="WarnaKita Home">
+      <span class="brand-main">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>WarnaKita</span>
+      </span>
+      <span class="brand-tagline">Color accessibility toolkit</span>
     </a>
+
     <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
-    <nav class="main-nav">
+
+    <nav class="main-nav" aria-label="Navigasi utama">
       <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
       <a class="{% if request.blueprint == 'identifier' %}active{% endif %}" href="{{ url_for('identifier.page') }}">Color Identifier</a>
       <a class="{% if request.blueprint == 'simulator' %}active{% endif %}" href="{{ url_for('simulator.page') }}">CVD Simulator</a>
@@ -29,7 +36,7 @@
   <main>
     {% with messages = get_flashed_messages() %}
       {% if messages %}
-        <div class="flash-wrap">
+        <div class="flash-wrap" role="status">
           {% for message in messages %}<div class="flash-message">{{ message }}</div>{% endfor %}
         </div>
       {% endif %}
@@ -39,12 +46,15 @@
 
   <footer class="site-footer">
     <a class="brand brand-small" href="{{ url_for('home') }}">
-      <span class="brand-symbol"><i></i><i></i><i></i><i></i></span>
-      <span>WarnaBantu</span>
+      <span class="brand-main">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>WarnaKita</span>
+      </span>
     </a>
     <span>Color Accessibility Toolkit</span>
-    <span class="footer-note">Designed to make visual information more accessible.</span>
+    <span class="footer-note">Membantu menciptakan pengalaman visual yang lebih inklusif.</span>
   </footer>
+
   <script src="{{ url_for('static', filename='js/site.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>

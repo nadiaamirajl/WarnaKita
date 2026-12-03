@@ -1,33 +1,54 @@
 {% extends "base.html" %}
-{% block title %}CVD Simulator — WarnaBantu{% endblock %}
+{% block title %}CVD Simulator — WarnaKita{% endblock %}
 {% block content %}
 <section class="page-intro">
-  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
-  <div class="page-title-row"><span class="page-icon icon-blue">◉</span><div><div class="eyebrow">TOOL 02</div><h1>Color Blindness Simulator</h1></div></div>
-  <p>Lihat perkiraan bagaimana gambar terlihat dalam kondisi color vision deficiency tertentu.</p>
+  <a class="back-link" href="{{ url_for('home') }}">← Kembali ke Home</a>
+  <div class="page-title-row">
+    <span class="page-icon icon-blue"><img src="{{ url_for('static', filename='images/wb_cvd.webp') }}" alt=""></span>
+    <div><div class="eyebrow">TOOL 02</div><h1>CVD Simulator</h1></div>
+  </div>
+  <p>Lihat perkiraan bagaimana gambar terlihat pada jenis CVD tertentu.</p>
 </section>
-<form class="workspace" method="post" enctype="multipart/form-data">
-  <section class="surface-card">
-    <div class="card-heading"><div><h2>Simulation settings</h2><p>Upload gambar dan pilih jenis simulasi.</p></div><span class="step-tag">STEP 01</span></div>
-    <div class="control-row">
-      <label class="field-label" for="image-upload">Upload image</label>
-      <input class="file-input" id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg" required>
-      <label class="field-label" for="cvd-type">Simulation type</label>
-      <select id="cvd-type" name="cvd_type" class="select-control">
-        <option value="protanopia">Protanopia — red deficiency</option>
-        <option value="deuteranopia" selected>Deuteranopia — green deficiency</option>
-        <option value="tritanopia">Tritanopia — blue deficiency</option>
-      </select>
-      <button class="btn btn-primary" type="submit">Run simulation <span>→</span></button>
+
+<form class="workspace single-column" method="post" enctype="multipart/form-data">
+  <section class="surface-card simulator-card">
+    <div class="card-heading">
+      <div><h2>Pengaturan simulasi</h2><p>Pilih jenis simulasi dan lihat perbandingannya.</p></div>
+      <span class="step-tag">LANGKAH 01</span>
     </div>
-  </section>
-  <section class="surface-card">
-    <div class="card-heading"><div><h2>Image comparison</h2><p>Bandingkan gambar asli dengan hasil simulasi.</p></div><span class="step-tag">PREVIEW</span></div>
+
+    <div class="simulator-controls">
+      <div class="control-group">
+        <label class="field-label" for="cvd-type">Jenis simulasi</label>
+        <select id="cvd-type" name="cvd_type" class="select-control">
+          <option value="protanopia">Protanopia — gangguan persepsi merah</option>
+          <option value="deuteranopia" selected>Deuteranopia — gangguan persepsi hijau</option>
+          <option value="tritanopia">Tritanopia — gangguan persepsi biru</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label class="field-label" for="image-upload">Coba gambar sendiri</label>
+        <input class="file-input" id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg" required>
+      </div>
+      <button class="btn btn-primary simulator-submit" type="submit">Jalankan simulasi ↗</button>
+    </div>
+
     <div class="comparison-grid">
-      <div class="comparison-panel"><div class="comparison-label">Original image <span>01</span></div><div class="comparison-image" id="original-preview"><div class="empty-preview"><span>▧</span><small>Upload an image to preview</small></div></div></div>
-      <div class="comparison-panel"><div class="comparison-label">Simulated image <span>02</span></div><div class="comparison-image simulated-placeholder" id="simulated-preview"><div class="empty-preview"><span>◉</span><small>Simulation result will appear here</small></div></div></div>
+      <div class="comparison-panel">
+        <div class="comparison-label">01 · ASLI</div>
+        <div class="comparison-image" id="original-preview">
+          <img src="{{ url_for('static', filename='images/sample-landscape.svg') }}" alt="Contoh gambar lanskap asli">
+        </div>
+      </div>
+      <div class="comparison-panel">
+        <div class="comparison-label">02 · HASIL SIMULASI</div>
+        <div class="comparison-image simulated-placeholder" id="simulated-preview">
+          <div class="empty-preview"><small>Hasil simulasi akan muncul di sini.</small></div>
+        </div>
+      </div>
     </div>
-    <p class="helper-text">Hasil simulasi merupakan perkiraan visual, bukan representasi yang sama untuk setiap individu.</p>
+
+    <p class="helper-text">Simulasi ini merupakan pendekatan visual sederhana. Persepsi warna setiap individu dapat berbeda.</p>
   </section>
 </form>
 {% endblock %}

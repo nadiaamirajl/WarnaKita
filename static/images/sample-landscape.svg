@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ilustrasi lanskap warna">
+  <rect width="640" height="400" rx="18" fill="#F3DFA2"/>
+  <circle cx="505" cy="91" r="49" fill="#E98F79"/>
+  <path d="M0 400V305L172 96L350 302V400Z" fill="#8FB7A2"/>
+  <path d="M285 400L454 124L640 318V400Z" fill="#A58BC8"/>
+  <path d="M0 310C95 272 171 287 248 314C337 346 404 351 490 320C554 296 600 300 640 311V400H0Z" fill="#729D87"/>
+  <circle cx="151" cy="310" r="23" fill="#F6B39A"/>
+  <circle cx="151" cy="310" r="10" fill="#F8E7D6"/>
+</svg>

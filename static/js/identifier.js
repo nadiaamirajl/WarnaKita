@@ -36,7 +36,7 @@ if (upload && canvas) {
     document.getElementById("pixel-x").value = x;
     document.getElementById("pixel-y").value = y;
     document.getElementById("selected-swatch").style.background = hex;
-    document.getElementById("color-name").textContent = "Selected color";
+    document.getElementById("color-name").textContent = "Warna terpilih";
     document.getElementById("color-rgb").textContent = `(${r}, ${g}, ${b})`;
     document.getElementById("color-hex").textContent = hex;
     empty.hidden = true;

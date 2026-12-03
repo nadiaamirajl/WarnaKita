@@ -1,35 +1,57 @@
 {% extends "base.html" %}
-{% block title %}Palette Checker — WarnaBantu{% endblock %}
+{% block title %}Palette Checker — WarnaKita{% endblock %}
 {% block content %}
 <section class="page-intro">
-  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
-  <div class="page-title-row"><span class="page-icon icon-pink">▦</span><div><div class="eyebrow">TOOL 03</div><h1>Color Palette Checker</h1></div></div>
-  <p>Evaluasi apakah kombinasi warna berpotensi sulit dibedakan oleh penyandang buta warna.</p>
+  <a class="back-link" href="{{ url_for('home') }}">← Kembali ke Home</a>
+  <div class="page-title-row">
+    <span class="page-icon icon-pink"><img src="{{ url_for('static', filename='images/wb_palette.webp') }}" alt=""></span>
+    <div><div class="eyebrow">TOOL 03</div><h1>Palette Checker</h1></div>
+  </div>
+  <p>Periksa apakah pasangan warna berpotensi sulit dibedakan.</p>
 </section>
+
 <form class="workspace palette-layout" method="post">
   <section class="surface-card">
-    <div class="card-heading"><div><h2>Your color palette</h2><p>Pilih 2–6 warna yang ingin dianalisis.</p></div><span class="step-tag">STEP 01</span></div>
+    <div class="card-heading">
+      <div><h2>Palet warna kamu</h2><p>Pilih 2–6 warna untuk dianalisis.</p></div>
+      <span class="step-tag">LANGKAH 01</span>
+    </div>
+
     <div class="palette-inputs" id="palette-inputs">
-      {% for color in ['#E53935','#43A047','#1E88E5','#FDD835'] %}
-      <div class="palette-input"><input type="color" name="colors" value="{{ color }}" aria-label="Choose a palette color"><span class="hex-label">{{ color }}</span></div>
+      {% for color in ['#E87569','#80B69A','#6D91BD','#E9C96F'] %}
+      <div class="palette-input">
+        <input type="color" name="colors" value="{{ color }}" aria-label="Pilih warna palet">
+        <span class="hex-label">{{ color }}</span>
+        <button type="button" class="remove-color" aria-label="Hapus warna">×</button>
+      </div>
       {% endfor %}
     </div>
-    <button type="button" class="btn btn-secondary btn-small" id="add-color">＋ Add color</button>
+
+    <button type="button" class="btn btn-secondary btn-small add-color-button" id="add-color">＋ Tambah warna</button>
+
     <div class="divider"></div>
-    <label class="field-label" for="cvd-type">Simulation type</label>
+
+    <label class="field-label" for="cvd-type">Simulasikan untuk</label>
     <select id="cvd-type" name="cvd_type" class="select-control">
-      <option value="protanopia">Protanopia</option><option value="deuteranopia" selected>Deuteranopia</option><option value="tritanopia">Tritanopia</option>
+      <option value="protanopia">Protanopia</option>
+      <option value="deuteranopia" selected>Deuteranopia</option>
+      <option value="tritanopia">Tritanopia</option>
     </select>
-    <button class="btn btn-primary" type="submit">Analyze palette <span>→</span></button>
+
+    <button class="btn btn-primary palette-submit" type="submit">Analisis palet ↗</button>
   </section>
-  <aside class="surface-card">
-    <div class="card-heading"><div><h2>Analysis result</h2><p>Potentially confusing color pairs.</p></div><span class="result-status">● Preview</span></div>
-    <div class="analysis-empty" id="palette-empty"><span class="analysis-icon">⌁</span><b>Ready to analyze</b><small>Choose your colors, then run the analysis.</small></div>
-    <div class="analysis-example">
-      <div class="analysis-row"><div class="pair-swatches"><i style="background:#E53935"></i><i style="background:#43A047"></i></div><div class="pair-info"><b>Red &amp; Green</b><small>Example pair</small></div><span class="status-pill warning">Check pair</span></div>
-      <div class="analysis-row"><div class="pair-swatches"><i style="background:#1E88E5"></i><i style="background:#FDD835"></i></div><div class="pair-info"><b>Blue &amp; Yellow</b><small>Example pair</small></div><span class="status-pill good">Compare</span></div>
+
+  <aside class="surface-card analysis-card">
+    <div class="card-heading">
+      <div><h2>Hasil analisis</h2><p>Pasangan warna setelah simulasi.</p></div>
+      <span class="step-tag">HASIL</span>
     </div>
-    <p class="helper-text">Contoh tampilan hasil. Status sebenarnya akan dihitung berdasarkan warna yang kamu pilih.</p>
+    <div class="analysis-empty" id="palette-empty">
+      <span class="analysis-icon">⌁</span>
+      <b>Belum ada analisis</b>
+      <small>Pilih warna, lalu klik Analisis palet.</small>
+    </div>
+    <div class="info-tip analysis-tip"><span>✳</span><p>Prototype ini menggunakan jarak RGB sederhana sebagai heuristik, bukan standar WCAG atau jaminan aksesibilitas.</p></div>
   </aside>
 </form>
 {% endblock %}
