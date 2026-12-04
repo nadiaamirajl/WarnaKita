@@ -3,14 +3,12 @@
 {% block content %}
 <section class="home-hero">
   <div class="hero-copy">
-    <div class="eyebrow">COLOR ACCESSIBILITY TOOLKIT</div>
     <h1>Color should<br><span>include everyone.</span></h1>
     <p>Kenali, periksa, dan sesuaikan warna agar informasi visual lebih mudah dipahami oleh lebih banyak orang.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#tools">Jelajahi fitur <span>↗</span></a>
+      <a class="btn btn-primary" href="#tools">Jelajahi fitur <span></span></a>
       <a class="btn btn-secondary" href="{{ url_for('palette_checker.page') }}">Periksa palet</a>
     </div>
-    <div class="hero-trust"><span>✦</span> Simple tools for more inclusive visuals</div>
   </div>
 
   <div class="hero-art" aria-label="Ilustrasi studi warna">
@@ -32,10 +30,9 @@
 <section class="tools-section" id="tools">
   <div class="section-heading">
     <div>
-      <div class="eyebrow">FOUR SIMPLE TOOLS</div>
-      <h2>Make color work better.</h2>
+      <h2>Explore the tools</h2>
     </div>
-    <p>Mulai dari mengenali satu warna hingga memperbaiki palet visual.</p>
+    <p>Pilih fitur yang sesuai dengan kebutuhanmu</p>
   </div>
 
   <div class="tool-grid">
@@ -43,7 +40,7 @@
       <span class="tool-number">01</span>
       <img class="tool-icon-image" src="{{ url_for('static', filename='images/wb_identifier.webp') }}" alt="Ikon Color Identifier">
       <h3>Color Identifier</h3>
-      <p>Temukan nama, RGB, dan HEX dari warna pada gambar.</p>
+      <p>Temukan nama, RGB, dan HEX dari warna pada gambar</p>
       <span class="tool-link">Buka fitur <b>↗</b></span>
     </a>
 
@@ -51,7 +48,7 @@
       <span class="tool-number">02</span>
       <img class="tool-icon-image" src="{{ url_for('static', filename='images/wb_cvd.webp') }}" alt="Ikon CVD Simulator">
       <h3>CVD Simulator</h3>
-      <p>Lihat perkiraan tampilan gambar bagi orang dengan kondisi buta warna.</p>
+      <p>Lihat simulasi tampilan gambar pada kondisi buta warna</p>
       <span class="tool-link">Buka fitur <b>↗</b></span>
     </a>
 
@@ -59,7 +56,7 @@
       <span class="tool-number">03</span>
       <img class="tool-icon-image" src="{{ url_for('static', filename='images/wb_palette.webp') }}" alt="Ikon Palette Checker">
       <h3>Palette Checker</h3>
-      <p>Periksa pasangan warna yang berpotensi sulit dibedakan.</p>
+      <p>Periksa pasangan warna yang berpotensi sulit dibedakan</p>
       <span class="tool-link">Buka fitur <b>↗</b></span>
     </a>
 
@@ -67,17 +64,9 @@
       <span class="tool-number">04</span>
       <img class="tool-icon-image" src="{{ url_for('static', filename='images/wb_replacer.webp') }}" alt="Ikon Color Replacer">
       <h3>Color Replacer</h3>
-      <p>Ganti warna tertentu pada gambar dengan warna pilihanmu.</p>
+      <p>Ganti warna tertentu pada gambar dengan warna pilihanmu</p>
       <span class="tool-link">Buka fitur <b>↗</b></span>
     </a>
-  </div>
-</section>
-
-<section class="bottom-callout">
-  <div class="callout-mark">✳</div>
-  <div class="callout-copy">
-    <h2>Better visuals, more inclusive experiences.</h2>
-    <p>WarnaKita membantu membuat informasi visual lebih mudah dipahami oleh lebih banyak orang.</p>
   </div>
 </section>
 {% endblock %}

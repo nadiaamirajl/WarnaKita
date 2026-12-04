@@ -842,3 +842,28 @@ a { color: inherit; }
   .tool-card { min-height: 180px; }
   .replacement-controls, .palette-inputs, .before-after-grid { grid-template-columns: 1fr; }
 }
+
+/* Secondary button - 3D style */
+.hero-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    line-height: 1.2;
+
+    box-shadow: 0 6px 0 #e5e0d9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.hero-actions .btn-secondary:hover {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #e5e0d9;
+}
+
+/* Click effect */
+.hero-actions .btn-secondary:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
