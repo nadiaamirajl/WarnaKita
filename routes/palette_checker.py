@@ -9,6 +9,26 @@ from utils.color_utils import (
 )
 palette_bp = Blueprint("palette_checker", __name__)
 
+# Warna awal yang ditampilkan ketika halaman pertama kali dibuka
+DEFAULT_COLORS = [
+    "#E87569",
+    "#80B69A",
+    "#6D91BD",
+    "#E9C96F"
+]
+
+
+# Jenis simulasi CVD yang diperbolehkan
+SUPPORTED_CVD = [
+    "protanopia",
+    "deuteranopia",
+    "tritanopia"
+]
+
+
+# Ambang heuristik awal
+DIFFICULT_THRESHOLD = 50
+CAUTION_THRESHOLD = 100
 
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
