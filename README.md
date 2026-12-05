@@ -1,132 +1,61 @@
-# WarnaKita — Starter Project Rev. 2
+# 🎨 WarnaKita
+### Color Accessibility Toolkit
 
-Starter project Flask dengan tampilan yang sudah disesuaikan dengan UI concept WarnaKita. Homepage, navbar, layout empat halaman fitur, preview upload, dan interaksi dasar sudah disiapkan. **Fungsi pemrosesan utama pada empat fitur masih perlu dilengkapi anggota masing-masing.**
+**WarnaKita** adalah website yang dikembangkan untuk membantu meningkatkan aksesibilitas warna bagi penyandang buta warna (Color Vision Deficiency/CVD) serta membantu pengguna membuat konten visual yang lebih mudah dipahami oleh semua orang.
 
-## Cara menjalankan di Mac
+**Latar Belakang Masalah**
+Banyak informasi digital seperti grafik, diagram, infografis, dan materi pembelajaran menggunakan warna sebagai pembeda informasi. Namun, kombinasi warna tertentu, seperti merah dan hijau, dapat sulit dibedakan oleh penyandang buta warna (Color Vision Deficiency/CVD). Secara global, diperkirakan sekitar 350 juta orang mengalami CVD, dengan prevalensi sekitar 1 dari 12 laki-laki dan 1 dari 200 perempuan (NC State University Libraries, 2021). Di Indonesia, penelitian Tarawifa et al. (2025) terhadap 672 siswa SMA juga menemukan bahwa 3,6% responden mengalami CVD. Permasalahan ini dapat berdampak pada pemahaman informasi digital, misalnya ketika grafik, peta, atau indikator status hanya mengandalkan warna tanpa label maupun pembeda tambahan (Level Access, n.d.). Oleh karena itu, diperlukan alat bantu yang dapat membantu mengenali, mengevaluasi, menyimulasikan, dan menyesuaikan penggunaan warna pada media digital melalui WarnaKita, sebuah Color Accessibility Toolkit yang bertujuan meningkatkan aksesibilitas informasi visual bagi penyandang buta warna.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+**Solusi**
+- WarnaKita menyediakan empat tools yang membantu pengguna:
+- Mengidentifikasi warna pada gambar.
+- Melihat simulasi tampilan gambar bagi penyandang buta warna.
+- Mengevaluasi kombinasi warna yang digunakan.
+- Mengganti warna pada gambar agar lebih mudah dibedakan.
+
+**Target Pengguna**
+- Mahasiswa dan pelajar, khususnya penyandang buta warna.
+- Dosen atau guru yang membuat materi pembelajaran.
+- Desainer grafis dan pembuat konten digital.
+- Pengguna yang ingin membuat media visual lebih inklusif.
+
+## ✨ Fitur
+1. **Color Identifier** — Mengidentifikasi warna pada gambar yang diunggah, termasuk nama warna, kode RGB, dan HEX.
+2. **CVD Simulator** — Mensimulasikan bagaimana gambar terlihat oleh orang dengan berbagai jenis buta warna.
+3. **Color Palette Checker** — Menganalisis kombinasi warna untuk mengetahui apakah terdapat warna yang berpotensi sulit dibedakan.
+4. **Color Replacer** — Mengganti warna tertentu pada gambar dengan warna alternatif agar lebih mudah dibedakan.
+
+## 🛠️ Tech Stack
+- Python
+- Flask
+- HTML & CSS
+- JavaScript
+- Pillow
+- NumPy
+
+## 📁 Struktur Project
+- `routes/` — Backend routes for each feature.
+- `templates/` — HTML pages.
+- `static/` — CSS, JavaScript, and static assets.
+- `tests/` — Program testing.
+- `utils/` — Shared utility functions.
+- `app.py` — Main application.
+
+## 🚀 Cara menjalankan project
+
+1. Clone repository ini ke komputer.
+2. Buka folder project melalui terminal.
+3. Install seluruh library yang dibutuhkan:
 pip install -r requirements.txt
+4. Jalankan aplikasi:
 python app.py
-```
+5. Buka alamat lokal yang muncul pada terminal melalui browser.
 
-Buka `http://127.0.0.1:5000`.
+## 👥 Pembagian Tugas
 
-Jalankan test awal:
-```bash
-pytest
-```
+- Jofia — Color Identifier
+- Fabyan — CVD Simulator
+- Jeannette — Color Palette Checker
+- Lionel — Color Replacer
 
-## Pembagian tugas
-
-| Anggota | File utama |
-|---|---|
-| 1 — Color Identifier | `routes/identifier.py`, `templates/identifier.html`, `static/js/identifier.js` |
-| 2 — CVD Simulator | `routes/simulator.py`, `templates/simulator.html`, `static/js/simulator.js` |
-| 3 — Palette Checker | `routes/palette_checker.py`, `templates/palette_checker.html`, `static/js/palette_checker.js` |
-| 4 — Color Replacer | `routes/replacer.py`, `templates/replacer.html`, `static/js/replacer.js` |
-
-Masing-masing anggota menyelesaikan backend, output hasil, validasi input, dan testing fiturnya. Struktur HTML/CSS serta interaksi preview awal sudah disediakan sebagai fondasi.
-
-## Helper yang sudah tersedia
-
-### Membaca upload gambar
-```python
-from utils.image_io import load_image
-image = load_image(request.files["image"])
-```
-
-### Simulasi satu warna — A3
-```python
-from utils.cvd import simulate_rgb
-result = simulate_rgb((255, 0, 0), "deuteranopia")
-```
-
-### Simulasi satu gambar — A2
-```python
-from utils.cvd import simulate_image
-result = simulate_image(image, "protanopia")
-```
-
-Jenis CVD: `protanopia`, `deuteranopia`, `tritanopia`.
-
-### Helper warna — A3
-```python
-from utils.color_utils import hex_to_rgb, get_color_pairs, rgb_distance
-red = hex_to_rgb("#FF0000")
-pairs = get_color_pairs([red, (0, 255, 0), (0, 0, 255)])
-distance = rgb_distance(pairs[0][0], pairs[0][1])
-```
-
-`rgb_distance` adalah heuristik RGB sederhana untuk prototype, bukan standar aksesibilitas resmi.
-
-## Tugas per anggota
-
-### A1 — Color Identifier
-- Preview upload dan klik piksel sudah disiapkan di `identifier.js`.
-- Lengkapi route untuk membaca upload dan koordinat piksel.
-- Tampilkan nama warna terdekat, RGB, dan HEX. Saat ini JavaScript menampilkan RGB/HEX sementara di browser; backend perlu divalidasi dan dihubungkan agar hasil final berasal dari proses server.
-- Tambahkan validasi koordinat dan format file.
-
-### A2 — CVD Simulator
-- Preview gambar asli dan pilihan CVD sudah tersedia.
-- Hubungkan route dengan `load_image()` dan `simulate_image()`.
-- Tampilkan gambar hasil simulasi, idealnya berdampingan dengan gambar asli.
-- Tambahkan tombol download PNG.
-
-### A3 — Palette Checker
-- Empat color picker awal dan tombol tambah warna (maksimal enam) sudah tersedia.
-- Ambil nilai HEX dari form.
-- Buat pasangan dengan `get_color_pairs()`.
-- Simulasikan warna dengan `simulate_rgb()`.
-- Bandingkan hasilnya dengan `rgb_distance()` dan tampilkan hasil analisis.
-- Tentukan ambang heuristik setelah pengujian; jangan mengklaim sebagai standar WCAG atau jaminan aksesibilitas.
-
-### A4 — Color Replacer
-- Upload preview, input warna target/pengganti, dan slider toleransi sudah tersedia.
-- Hubungkan route dengan helper upload.
-- Gunakan NumPy untuk mencari piksel dalam toleransi.
-- Tampilkan hasil before-after dan sediakan download PNG.
-
-## File bersama — jangan diedit tanpa koordinasi
-
-- `app.py`: aplikasi utama dan pendaftaran Blueprint.
-- `templates/base.html`: navbar dan kerangka semua halaman.
-- `templates/index.html`: homepage.
-- `static/css/style.css`: desain visual global.
-- `utils/cvd.py`: fungsi transformasi CVD untuk A2 dan A3.
-- `utils/image_io.py`: helper upload gambar.
-- `utils/color_utils.py`: helper HEX/RGB dan pasangan warna.
-
-## GitHub workflow
-
-1. Buat branch masing-masing:
-   - `feature/color-identifier`
-   - `feature/cvd-simulator`
-   - `feature/palette-checker`
-   - `feature/color-replacer`
-2. Kerjakan file sesuai pembagian.
-3. Commit dan push ke branch masing-masing.
-4. Buat Pull Request ke `main`.
-5. Hindari mengubah file bersama tanpa koordinasi.
-
-## Batasan prototype
-
-- Format gambar: PNG, JPG, JPEG.
-- Maksimal upload: 5 MB.
-- Tidak ada login, database, atau penyimpanan permanen.
-- Simulasi CVD adalah perkiraan visual, bukan diagnosis medis.
-- Palette Checker menggunakan metrik heuristik sederhana, bukan sertifikasi aksesibilitas.
-
-## Checklist selesai
-
-- [ ] Semua halaman bisa dibuka.
-- [ ] Setiap fitur menerima input dengan benar.
-- [ ] Fungsi utama berjalan dan output tampil.
-- [ ] Input tidak valid ditangani dengan pesan yang jelas.
-- [ ] Hasil dapat diunduh jika relevan.
-- [ ] Testing fitur selesai.
-- [ ] Seluruh fitur berhasil diintegrasikan.
-- [ ] README dan video demo selesai.
+**WarnaKita — Colors for Everyone.**

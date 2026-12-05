@@ -2,11 +2,15 @@
 {% block title %}Color Replacer — WarnaKita{% endblock %}
 {% block content %}
 <section class="page-intro">
-  <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
-  <div class="page-title-row"><span class="page-icon icon-orange">⇄</span><div><div class="eyebrow">TOOL 04</div><h1>Color Replacer</h1></div></div>
-  <p>Ganti warna tertentu pada gambar dengan warna pilihan agar elemen visual lebih mudah dibedakan.</p>
+  <a class="back-link" href="{{ url_for('home') }}">← Kembali ke Home</a>
+  <div class="page-title-row">
+    <span class="page-icon icon-orange"><img src="{{ url_for('static', filename='images/wb_replacer.webp') }}" alt=""></span>
+    <div><div class="eyebrow">TOOL 04</div><h1>Color Replacer</h1></div>
+  </div>
+  <p>Ganti warna tertentu pada gambar dengan warna yang lebih sesuai.</p>
 </section>
-<form class="workspace" method="post" enctype="multipart/form-data">
+
+<form class="workspace replacer-layout" method="post" enctype="multipart/form-data">
   <section class="surface-card">
     <div class="card-heading"><div><h2>Replacement settings</h2><p>Upload gambar dan tentukan warna yang ingin diganti.</p></div><span class="step-tag">STEP 01</span></div>
     <label class="field-label" for="image-upload">Upload image (PNG, JPG, JPEG — maks. 5 MB)</label>
