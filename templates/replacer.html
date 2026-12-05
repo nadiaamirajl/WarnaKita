@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Color Replacer — WarnaBantu{% endblock %}
+{% block title %}Color Replacer — WarnaKita{% endblock %}
 {% block content %}
 <section class="page-intro">
   <a class="back-link" href="{{ url_for('home') }}">← Back to tools</a>
@@ -9,22 +9,71 @@
 <form class="workspace" method="post" enctype="multipart/form-data">
   <section class="surface-card">
     <div class="card-heading"><div><h2>Replacement settings</h2><p>Upload gambar dan tentukan warna yang ingin diganti.</p></div><span class="step-tag">STEP 01</span></div>
-    <label class="field-label" for="image-upload">Upload image</label>
+    <label class="field-label" for="image-upload">Upload image (PNG, JPG, JPEG — maks. 5 MB)</label>
     <input class="file-input" id="image-upload" name="image" type="file" accept=".png,.jpg,.jpeg" required>
     <div class="replacement-controls">
-      <div><label class="field-label" for="old-color">Color to replace</label><div class="color-control"><input id="old-color" name="old_color" type="color" value="#E53935"><span id="old-hex">#E53935</span></div></div>
-      <div><label class="field-label" for="new-color">Replacement color</label><div class="color-control"><input id="new-color" name="new_color" type="color" value="#2457E6"><span id="new-hex">#2457E6</span></div></div>
+      <div>
+        <label class="field-label" for="old-color">Color to replace</label>
+        <div class="color-control">
+          <input id="old-color" name="old_color" type="color" value="{{ old_color }}">
+          <span id="old-hex">{{ old_color }}</span>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="new-color">Replacement color</label>
+        <div class="color-control">
+          <input id="new-color" name="new_color" type="color" value="{{ new_color }}">
+          <span id="new-hex">{{ new_color }}</span>
+        </div>
+      </div>
     </div>
-    <div class="tolerance-row"><label class="field-label" for="tolerance">Color tolerance <b id="tolerance-value">25</b></label><input id="tolerance" name="tolerance" type="range" min="0" max="100" value="25"></div>
+    <div class="tolerance-row">
+      <label class="field-label" for="tolerance">Color tolerance <b id="tolerance-value">{{ tolerance }}</b></label>
+      <input id="tolerance" name="tolerance" type="range" min="0" max="100" value="{{ tolerance }}">
+    </div>
     <button class="btn btn-primary" type="submit">Replace color <span>→</span></button>
   </section>
+
   <section class="surface-card">
     <div class="card-heading"><div><h2>Before &amp; after</h2><p>Preview perubahan warna pada gambar.</p></div><span class="step-tag">PREVIEW</span></div>
     <div class="comparison-grid">
-      <div class="comparison-panel"><div class="comparison-label">Before <span>01</span></div><div class="comparison-image" id="before-preview"><div class="empty-preview"><span>▧</span><small>Original image</small></div></div></div>
-      <div class="comparison-panel"><div class="comparison-label">After <span>02</span></div><div class="comparison-image" id="after-preview"><div class="empty-preview"><span>⇄</span><small>Replacement result</small></div></div></div>
+      <div class="comparison-panel">
+        <div class="comparison-label">Before <span>01</span></div>
+        <div class="comparison-image" id="before-preview">
+          {% if before_image %}
+            <img src="{{ before_image }}" alt="Original image">
+          {% else %}
+            <div class="empty-preview"><span>▧</span><small>Original image</small></div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="comparison-panel">
+        <div class="comparison-label">After <span>02</span></div>
+        <div class="comparison-image" id="after-preview">
+          {% if after_image %}
+            <img src="{{ after_image }}" alt="Color replacement result">
+          {% else %}
+            <div class="empty-preview"><span>⇄</span><small>Replacement result</small></div>
+          {% endif %}
+        </div>
+      </div>
     </div>
-    <p class="helper-text">Hasil penggantian akan muncul setelah proses fitur dihubungkan ke backend.</p>
+
+    {% if after_image %}
+      <div id="result-actions" style="margin-top: 1rem;">
+        <p class="helper-text">
+          Berhasil mengganti <strong>{{ "{:,}".format(replaced_pixels) }}</strong> dari {{ "{:,}".format(total_pixels) }} piksel ({{ replaced_percent }}%).
+          {% if replaced_pixels == 0 %}
+            Tidak ada piksel yang cocok—coba naikkan nilai toleransi atau sesuaikan warna target.
+          {% endif %}
+        </p>
+        <a class="btn btn-primary" href="{{ after_image }}" download="{{ download_name }}" style="margin-top: 0.75rem; display: inline-flex; text-decoration: none;">
+          Download result <span>↓</span>
+        </a>
+      </div>
+    {% else %}
+      <p class="helper-text" id="status-text">Upload gambar, pilih warna target dan pengganti, lalu klik <strong>Replace color</strong>.</p>
+    {% endif %}
   </section>
 </form>
 {% endblock %}
