@@ -30,6 +30,31 @@ SUPPORTED_CVD = [
 DIFFICULT_THRESHOLD = 50
 CAUTION_THRESHOLD = 100
 
+# 1. VALIDASI WARNA
+# ==================================================
+
+def validate_colors(colors):
+
+    colors = [
+        color.strip().upper()
+        for color in colors
+        if color and color.strip()
+    ]
+
+    if len(colors) < 2:
+        raise ValueError("Minimal harus memilih 2 warna.")
+
+    if len(colors) > 6:
+        raise ValueError("Maksimal hanya boleh memilih 6 warna.")
+
+    hex_pattern = r"^#[0-9A-F]{6}$"
+
+    for color in colors:
+        if not re.fullmatch(hex_pattern, color):
+            raise ValueError(f"Format warna {color} tidak valid.")
+
+    return colors
+
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
 def page():
