@@ -4,7 +4,7 @@
 <section class="home-hero">
   <div class="hero-copy">
     <h1>Color should<br><span>include everyone.</span></h1>
-    <p>Kenali, periksa, dan sesuaikan warna agar informasi visual lebih mudah dipahami oleh lebih banyak orang.</p>
+    <p>WarnaKita adalah toolkit aksesibilitas warna untuk membantu kamu mengenali, memeriksa, dan menyesuaikan warna agar informasi visual lebih mudah dipahami oleh lebih banyak orang.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#tools">Jelajahi fitur <span></span></a>
       <a class="btn btn-secondary" href="{{ url_for('palette_checker.page') }}">Periksa palet</a>
@@ -23,8 +23,12 @@
       </div>
       <div class="art-swatches"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="floating-note"><span>✳</span><strong>Thoughtful colors,<br>clearer communication</strong></div>
-  </div>
+    <div class="floating-note">
+      <span class="brand-symbol" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <strong>Thoughtful colors,<br>clearer communication</strong>
+    </div>
 </section>
 
 <section class="tools-section" id="tools">
@@ -67,6 +71,111 @@
       <p>Ganti warna tertentu pada gambar dengan warna pilihanmu</p>
       <span class="tool-link">Buka fitur <b>↗</b></span>
     </a>
+  </div>
+</section>
+
+<section class="home-guide" id="how-it-works" aria-labelledby="guide-heading">
+  <div class="section-heading">
+    <div><h2 id="guide-heading">How it works</h2></div>
+    <p>Pelajari cara menggunakan setiap fitur</p>
+  </div>
+  <div class="guide-shell">
+    <div class="guide-tabs" aria-label="Pilih panduan fitur" hidden>
+      <button type="button" class="guide-tab" id="tab-identifier" data-guide="identifier">Color Identifier</button>
+      <button type="button" class="guide-tab" id="tab-simulator" data-guide="simulator">CVD Simulator</button>
+      <button type="button" class="guide-tab" id="tab-palette_checker" data-guide="palette_checker">Palette Checker</button>
+      <button type="button" class="guide-tab" id="tab-replacer" data-guide="replacer">Color Replacer</button>
+    </div>
+    <section class="guide-panel" id="guide-identifier" data-guide-panel="identifier">
+      <div class="guide-intro">
+        <img src="{{ url_for('static', filename='images/wb_identifier.webp') }}" alt="">
+        <h3>Color Identifier</h3>
+        <p>Ingin tahu nama atau kode warna pada gambar?</p>
+        <a class="btn btn-primary" href="{{ url_for('identifier.page') }}">Coba fitur <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="guide-steps">
+        <li><div><h4>Pilih gambar</h4><p>Unggah gambar PNG, JPG, atau JPEG, atau gunakan gambar contoh yang tersedia.</p></div></li>
+        <li><div><h4>Klik titik warna</h4><p>Klik bagian gambar yang ingin kamu kenali.</p></div></li>
+        <li><div><h4>Lihat informasi warna</h4><p>Lihat perkiraan nama warna, RGB, dan HEX. Gunakan tombol Salin untuk menyalin HEX.</p></div></li>
+      </ol>
+    </section>
+    <section class="guide-panel" id="guide-simulator" data-guide-panel="simulator">
+      <div class="guide-intro">
+        <img src="{{ url_for('static', filename='images/wb_cvd.webp') }}" alt="">
+        <h3>CVD Simulator</h3>
+        <p>Ingin memahami bagaimana warna terlihat bagi penyandang buta warna?</p>
+        <a class="btn btn-primary" href="{{ url_for('simulator.page') }}">Coba fitur <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="guide-steps">
+        <li><div><h4>Unggah gambar</h4><p>Pilih gambar PNG, JPG, atau JPEG dari perangkatmu.</p></div></li>
+        <li><div><h4>Pilih jenis simulasi</h4><p>Pilih Protanopia, Deuteranopia, atau Tritanopia.</p></div></li>
+        <li><div><h4>Jalankan simulasi</h4><p>Klik Jalankan simulasi, lalu bandingkan gambar asli dengan hasil simulasi.</p></div></li>
+      </ol>
+    </section>
+    <section class="guide-panel" id="guide-palette_checker" data-guide-panel="palette_checker">
+      <div class="guide-intro">
+        <img src="{{ url_for('static', filename='images/wb_palette.webp') }}" alt="">
+        <h3>Palette Checker</h3>
+        <p>Ingin mengetahui apakah kombinasi warnamu mudah dibedakan?</p>
+        <a class="btn btn-primary" href="{{ url_for('palette_checker.page') }}">Coba fitur <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="guide-steps">
+        <li><div><h4>Tentukan palet</h4><p>Pilih 2–6 warna. Gunakan Tambah warna atau hapus warna sesuai kebutuhan.</p></div></li>
+        <li><div><h4>Pilih jenis CVD</h4><p>Pilih jenis gangguan penglihatan warna pada bagian Simulasikan untuk.</p></div></li>
+        <li><div><h4>Analisis palet</h4><p>Klik Analisis palet untuk melihat pasangan warna yang berpotensi sulit dibedakan.</p></div></li>
+      </ol>
+    </section>
+    <section class="guide-panel" id="guide-replacer" data-guide-panel="replacer">
+      <div class="guide-intro">
+        <img src="{{ url_for('static', filename='images/wb_replacer.webp') }}" alt="">
+        <h3>Color Replacer</h3>
+        <p>Ingin mengganti warna tertentu pada sebuah gambar?</p>
+        <a class="btn btn-primary" href="{{ url_for('replacer.page') }}">Coba fitur <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="guide-steps">
+        <li><div><h4>Unggah gambar</h4><p>Pilih gambar PNG, JPG, atau JPEG.</p></div></li>
+        <li><div><h4>Tentukan warna</h4><p>Pilih Color to replace dan Replacement color.</p></div></li>
+        <li><div><h4>Atur toleransi</h4><p>Sesuaikan Color tolerance untuk menentukan seberapa mirip warna piksel dengan warna target.</p></div></li>
+        <li><div><h4>Ganti dan unduh</h4><p>Klik Replace color, bandingkan hasil Before &amp; After, lalu klik Download result.</p></div></li>
+      </ol>
+    </section>
+  </div>
+</section>
+
+<section class="home-faq" id="faq" aria-labelledby="faq-heading">
+  <div class="section-heading">
+    <div><h2 id="faq-heading">Frequently asked questions</h2></div>
+    <p>Kenali WarnaKita lebih dekat</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Apa itu WarnaKita?</summary>
+      <p>WarnaKita adalah toolkit aksesibilitas warna untuk mengenali warna, menyimulasikan persepsi warna, memeriksa palet, dan mengganti warna pada gambar.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Siapa yang dapat menggunakan WarnaKita?</summary>
+      <p>Siapa saja, termasuk penyandang gangguan penglihatan warna, mahasiswa, desainer, dan pembuat konten.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apakah saya harus menggunakan semua fitur?</summary>
+      <p>Tidak. Setiap fitur dapat digunakan secara mandiri. Pilih fitur sesuai kebutuhanmu.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apa itu Color Vision Deficiency (CVD)?</summary>
+      <p>CVD adalah gangguan penglihatan warna yang dapat membuat seseorang kesulitan membedakan warna tertentu.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Format gambar apa yang didukung?</summary>
+      <p>Fitur berbasis gambar menerima PNG, JPG, dan JPEG. Aplikasi membatasi ukuran total permintaan hingga 5 MB, jadi gunakan gambar di bawah ukuran tersebut.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apakah WarnaKita dapat mendeteksi buta warna?</summary>
+      <p>Tidak. WarnaKita bukan alat diagnosis medis. Hasil simulasi hanyalah pendekatan visual; persepsi setiap individu dapat berbeda.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Apakah hasil Palette Checker menjamin aksesibilitas?</summary>
+      <p>Tidak. Pemeriksaan menggunakan heuristik jarak RGB sederhana, bukan standar WCAG. Pertimbangkan pula kontras, teks, simbol, dan pola.</p>
+    </details>
   </div>
 </section>
 {% endblock %}
