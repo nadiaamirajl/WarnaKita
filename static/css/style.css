@@ -867,3 +867,195 @@ a { color: inherit; }
     transform: translateY(6px);
     box-shadow: none;
 }
+/* -------------------- HOMEPAGE GUIDE & FAQ -------------------- */
+.home-guide, .home-faq {
+  width: min(100% - 60px, 1160px);
+  margin: 0 auto 56px;
+  scroll-margin-top: 24px;
+}
+.guide-shell {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 8px;
+  gap: 6px;
+  background: #f5f2f8;
+  border-bottom: 1px solid var(--line);
+}
+.guide-tab {
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--muted-dark);
+  background: transparent;
+  font-weight: 700;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.guide-tab:hover { background: var(--purple-soft); color: var(--purple-dark); }
+.guide-tab[aria-selected="true"] {
+  background: var(--white);
+  color: var(--purple-dark);
+  border-color: #ded5ed;
+  box-shadow: 0 2px 6px rgba(50, 42, 65, .06);
+}
+.guide-tab:focus-visible, .faq-item summary:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: -3px;
+}
+.guide-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 34px;
+  align-items: center;
+  padding: 30px;
+}
+.guide-panel + .guide-panel { border-top: 1px solid var(--line); }
+.guide-intro {
+  padding: 26px;
+  background: #f7f3fb;
+  border-radius: 12px;
+}
+.guide-intro img { width: 82px; height: 82px; object-fit: contain; }
+.guide-intro h3 {
+  margin: 8px 0;
+  font: 700 1.25rem "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -.04em;
+}
+.guide-intro p { margin: 0 0 20px; color: var(--muted-dark); font-size: .9rem; }
+.guide-steps { counter-reset: guide-step; list-style: none; margin: 0; padding: 0; }
+.guide-steps li { counter-increment: guide-step; display: flex; align-items: flex-start; gap: 13px; padding: 13px 0; }
+.guide-steps li + li { border-top: 1px solid var(--line); }
+.guide-steps li::before {
+  content: counter(guide-step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.guide-steps h4 { margin: 0 0 4px; font-size: .95rem; }
+.guide-steps p { margin: 0; color: var(--muted-dark); font-size: .85rem; }
+.faq-list { border: 1px solid var(--line); border-radius: 16px; background: var(--white); overflow: hidden; }
+.faq-item + .faq-item { border-top: 1px solid var(--line); }
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  font-size: .94rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; color: var(--purple-dark); font-size: 1.3rem; line-height: 1; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item[open] summary { color: var(--purple-dark); }
+.faq-item p { margin: 0; padding: 0 22px 19px; max-width: 850px; color: var(--muted-dark); font-size: .88rem; }
+@media (max-width: 900px) {
+  .home-guide, .home-faq { width: calc(100% - 58px); }
+  .guide-panel { gap: 22px; padding: 22px; }
+}
+@media (max-width: 650px) {
+  .home-guide, .home-faq { width: calc(100% - 40px); margin-bottom: 36px; }
+  .guide-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-tab { font-size: .78rem; }
+  .guide-panel { grid-template-columns: 1fr; padding: 16px; gap: 12px; }
+  .guide-intro { padding: 20px; }
+  .faq-item summary { padding: 16px; font-size: .88rem; }
+  .faq-item p { padding: 0 16px 16px; }
+}
+/* -------------------- HERO ANIMATION -------------------- */
+
+.art-window {
+    animation: float-window 6s ease-in-out infinite;
+}
+
+.floating-note {
+    animation: float-note 5s ease-in-out infinite;
+}
+
+.art-sun {
+    animation: float-sun 7s ease-in-out infinite;
+}
+
+.art-orbit {
+    animation: pulse-orbit 12s ease-in-out infinite;
+}
+
+
+/* Floating artwork */
+
+@keyframes float-window {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-1deg);
+    }
+}
+
+
+/* Floating text */
+
+@keyframes float-note {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+
+/* Moving sun */
+
+@keyframes float-sun {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* Background decoration */
+
+@keyframes pulse-orbit {
+    0%, 100% {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(3deg) scale(1.04);
+    }
+}
+
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .art-window,
+    .floating-note,
+    .art-sun,
+    .art-orbit {
+        animation: none;
+    }
+}
