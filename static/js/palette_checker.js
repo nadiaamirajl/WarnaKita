@@ -107,4 +107,38 @@ if (addButton && paletteInputs) {
 
     });
 
-    
+    // ========================================
+    // 6. MENGHAPUS WARNA
+    // ========================================
+
+    paletteInputs.addEventListener("click", (event) => {
+
+        const removeButton = event.target.closest(".remove-color");
+
+        if (!removeButton) return;
+
+        if (getColorCount() <= 2) return;
+
+        removeButton.parentElement.remove();
+
+        updateAddButton();
+        updateRemoveButtons();
+
+    });
+
+
+    // ========================================
+    // 7. MEMPERBARUI LABEL KETIKA WARNA BERUBAH
+    // ========================================
+
+    paletteInputs.addEventListener("input", (event) => {
+
+        if (event.target.matches('input[type="color"]')) {
+
+            updateHex(event.target);
+
+        }
+
+    });
+
+}
