@@ -179,11 +179,72 @@ def analyze_pairs(colors, simulated_colors):
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
 def page():
-    if request.method == "POST":
-        # TODO ANGGOTA 3:
-        # Ambil 2-6 warna HEX, simulasikan dengan simulate_rgb(),
-        # bandingkan pasangan, lalu kirim hasil analisis ke template.
-        flash("Color picker sudah tersedia. Lengkapi analisis pasangan warna di routes/palette_checker.py.")
-    return render_template("palette_checker.html")
 
+    if request.method == "POST":
+
+        # Mengambil semua warna dari form
+        raw_colors = request.form.getlist("colors")
+
+        # Mengambil jenis CVD
+        cvd_type = request.form.get(
+            "cvd_type",
+            "deuteranopia"
+        ).lower()
+
+        try:
+
+            # Validasi jumlah dan format warna
+            colors = validate_colors(raw_colors)
+
+            # Validasi jenis CVD
+            if cvd_type not in SUPPORTED_CVD:
+                raise ValueError("Jenis simulasi CVD tidak valid.")
+
+            # Simulasi semua warna
+            simulated_colors = simulate_palette(
+                colors,
+                cvd_type
+            )
+
+            # Membandingkan semua pasangan
+            pair_results = analyze_pairs(
+                colors,
+                simulated_colors
+            )
+
+            # Mengirim hasil ke HTML
+            return render_template(
+                "palette_checker.html",
+
+                selected_colors=colors,
+                selected_cvd=cvd_type,
+
+                simulated_colors=simulated_colors,
+                pair_results=pair_results,
+
+                analyzed=True
+            )
+
+        except ValueError as error:
+
+            flash(str(error), "error")
+
+            return render_template(
+                "palette_checker.html",
+
+                selected_colors=DEFAULT_COLORS,
+                selected_cvd=cvd_type,
+
+                analyzed=False
+            )
+
+    # Tampilan pertama kali halaman dibuka
+    return render_template(
+        "palette_checker.html",
+
+        selected_colors=DEFAULT_COLORS,
+        selected_cvd="deuteranopia",
+
+        analyzed=False
+    )
 
