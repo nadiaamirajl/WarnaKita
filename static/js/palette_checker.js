@@ -65,3 +65,86 @@ function updateRemoveButtons() {
     });
 
 }
+
+// 5. MENAMBAHKAN WARNA
+// ========================================
+
+if (addButton && paletteInputs) {
+
+    addButton.addEventListener("click", () => {
+
+        const count = getColorCount();
+
+        if (count >= 6) return;
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "palette-input";
+
+        wrapper.innerHTML = `
+            <input
+                type="color"
+                name="colors"
+                value="#8B5CF6"
+                aria-label="Pilih warna palet"
+            >
+
+            <span class="hex-label">#8B5CF6</span>
+
+            <button
+                type="button"
+                class="remove-color"
+                aria-label="Hapus warna"
+            >
+                ×
+            </button>
+        `;
+
+        paletteInputs.appendChild(wrapper);
+
+        updateAddButton();
+        updateRemoveButtons();
+
+    });
+
+    // ========================================
+    // 6. MENGHAPUS WARNA
+    // ========================================
+
+    paletteInputs.addEventListener("click", (event) => {
+
+        const removeButton = event.target.closest(".remove-color");
+
+        if (!removeButton) return;
+
+        if (getColorCount() <= 2) return;
+
+        removeButton.parentElement.remove();
+
+        updateAddButton();
+        updateRemoveButtons();
+
+    });
+
+
+    // ========================================
+    // 7. MEMPERBARUI LABEL KETIKA WARNA BERUBAH
+    // ========================================
+
+    paletteInputs.addEventListener("input", (event) => {
+
+        if (event.target.matches('input[type="color"]')) {
+
+            updateHex(event.target);
+
+        }
+
+    });
+
+}
+
+// 8. KONDISI AWAL
+// ========================================
+
+updateAddButton();
+updateRemoveButtons();
