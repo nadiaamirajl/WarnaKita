@@ -26,3 +26,20 @@ function getColorCount() {
     ).length;
 
 }
+
+// 3. MEMPERBARUI TOMBOL TAMBAH
+// ========================================
+
+function updateAddButton() {
+
+    if (!addButton || !paletteInputs) return;
+
+    const count = getColorCount();
+
+    addButton.disabled = count >= 6;
+
+    addButton.textContent = count >= 6
+        ? "Maksimal 6 warna"
+        : "＋ Tambah warna";
+
+}
