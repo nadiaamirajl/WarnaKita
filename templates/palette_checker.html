@@ -18,7 +18,7 @@
     </div>
 
     <div class="palette-inputs" id="palette-inputs">
-      {% for color in ['#E87569','#80B69A','#6D91BD','#E9C96F'] %}
+      {% for color in selected_colors %}
       <div class="palette-input">
         <input type="color" name="colors" value="{{ color }}" aria-label="Pilih warna palet">
         <span class="hex-label">{{ color }}</span>
