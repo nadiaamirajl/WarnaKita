@@ -713,6 +713,41 @@ a { color: inherit; }
 .analysis-tip { margin-top: auto; background: #f8f3e8; color: #8a805e; }
 .analysis-tip span { color: #b39b58; }
 
+
+/* -------------------- PALETTE CHECKER RESULTS -------------------- */
+
+.analysis-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.simulated-color,
+.pair-result {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.simulated-color {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pair-result-danger {
+    border-left: 4px solid #dc2626;
+}
+
+.pair-result-warning {
+    border-left: 4px solid #eab308;
+}
+
+.pair-result-success {
+    border-left: 4px solid #16a34a;
+}
+
 /* -------------------- COLOR REPLACER -------------------- */
 .replacer-layout { align-items: start; }
 .replacer-upload { min-height: 86px; }
