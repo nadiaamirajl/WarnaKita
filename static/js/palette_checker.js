@@ -26,3 +26,42 @@ function getColorCount() {
     ).length;
 
 }
+
+// 3. MEMPERBARUI TOMBOL TAMBAH
+// ========================================
+
+function updateAddButton() {
+
+    if (!addButton || !paletteInputs) return;
+
+    const count = getColorCount();
+
+    addButton.disabled = count >= 6;
+
+    addButton.textContent = count >= 6
+        ? "Maksimal 6 warna"
+        : "＋ Tambah warna";
+
+}
+
+// 4. MEMPERBARUI TOMBOL HAPUS
+// ========================================
+
+function updateRemoveButtons() {
+
+    if (!paletteInputs) return;
+
+    const count = getColorCount();
+
+    const removeButtons = paletteInputs.querySelectorAll(
+        ".remove-color"
+    );
+
+    removeButtons.forEach((button) => {
+
+        // Tidak boleh menghapus apabila tinggal 2 warna
+        button.disabled = count <= 2;
+
+    });
+
+}
