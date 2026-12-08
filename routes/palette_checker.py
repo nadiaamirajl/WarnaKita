@@ -67,6 +67,32 @@ def rgb_to_hex(rgb):
 
     return "#{:02X}{:02X}{:02X}".format(*channels)
 
+# 3. SIMULASI SETIAP WARNA
+# ==================================================
+
+def simulate_palette(colors, cvd_type):
+
+    simulated_colors = []
+
+    for color in colors:
+
+        # HEX menjadi RGB
+        rgb = hex_to_rgb(color)
+
+        # Simulasi CVD
+        simulated_rgb = tuple(
+            simulate_rgb(rgb, cvd_type)
+        )
+
+        simulated_colors.append({
+            "original_hex": color,
+            "original_rgb": rgb,
+            "simulated_rgb": simulated_rgb,
+            "simulated_hex": rgb_to_hex(simulated_rgb)
+        })
+
+    return simulated_colors
+
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
 def page():
