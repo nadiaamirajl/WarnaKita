@@ -55,6 +55,18 @@ def validate_colors(colors):
 
     return colors
 
+# 2. MENGUBAH RGB MENJADI HEX
+# ==================================================
+
+def rgb_to_hex(rgb):
+
+    channels = [
+        max(0, min(255, round(float(value))))
+        for value in rgb
+    ]
+
+    return "#{:02X}{:02X}{:02X}".format(*channels)
+
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
 def page():
