@@ -36,7 +36,28 @@
       <option value="protanopia">Protanopia</option>
       <option value="deuteranopia" selected>Deuteranopia</option>
       <option value="tritanopia">Tritanopia</option>
-    </select>
+    <label class="field-label" for="cvd-type">
+    Simulasikan untuk
+</label>
+
+<select id="cvd-type" name="cvd_type" class="select-control">
+
+    <option value="protanopia"
+        {% if selected_cvd == 'protanopia' %}selected{% endif %}>
+        Protanopia
+    </option>
+
+    <option value="deuteranopia"
+        {% if selected_cvd == 'deuteranopia' %}selected{% endif %}>
+        Deuteranopia
+    </option>
+
+    <option value="tritanopia"
+        {% if selected_cvd == 'tritanopia' %}selected{% endif %}>
+        Tritanopia
+    </option>
+
+</select>
 
     <button class="btn btn-primary palette-submit" type="submit">Analisis palet ↗</button>
   </section>
