@@ -131,6 +131,51 @@ def evaluate_distance(distance):
             )
         }
 
+# 5. MEMBANDINGKAN SETIAP PASANGAN WARNA
+# ==================================================
+
+def analyze_pairs(colors, simulated_colors):
+
+    # Mengambil RGB hasil simulasi
+    rgb_values = [
+        item["simulated_rgb"]
+        for item in simulated_colors
+    ]
+
+    # Memberikan indeks pada setiap warna
+    indexed_colors = list(enumerate(rgb_values))
+
+    # Membuat seluruh kombinasi pasangan warna
+    pairs = get_color_pairs(indexed_colors)
+
+    pair_results = []
+
+    for (index1, rgb1), (index2, rgb2) in pairs:
+
+        # Menghitung jarak RGB hasil simulasi
+        distance = rgb_distance(rgb1, rgb2)
+
+        # Menentukan evaluasi
+        evaluation = evaluate_distance(distance)
+
+        pair_results.append({
+
+            "color1": colors[index1],
+            "color2": colors[index2],
+
+            "simulated_hex1":
+                simulated_colors[index1]["simulated_hex"],
+
+            "simulated_hex2":
+                simulated_colors[index2]["simulated_hex"],
+
+            "distance": round(distance, 2),
+
+            **evaluation
+        })
+
+    return pair_results
+
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
 def page():
