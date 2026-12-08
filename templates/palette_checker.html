@@ -67,10 +67,115 @@
       <div><h2>Hasil analisis</h2><p>Pasangan warna setelah simulasi.</p></div>
       <span class="step-tag">HASIL</span>
     </div>
+    {% if analyzed %}
+
+    <div class="analysis-results">
+
+        <h3>Hasil Simulasi Warna</h3>
+
+        <p>
+            Jenis simulasi:
+            <strong>{{ selected_cvd|capitalize }}</strong>
+        </p>
+
+        {% for color in simulated_colors %}
+
+            <div class="simulated-color">
+
+                <span
+                    style="
+                        display: inline-block;
+                        width: 24px;
+                        height: 24px;
+                        background-color: {{ color.simulated_hex }};
+                        border: 1px solid #999;
+                        vertical-align: middle;
+                    ">
+                </span>
+
+                <span>
+                    Warna asli: {{ color.original_hex }}
+                </span>
+
+                <span>
+                    Hasil simulasi: {{ color.simulated_hex }}
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+
+        <div class="divider"></div>
+
+        <h3>Perbandingan Pasangan Warna</h3>
+
+        {% for pair in pair_results %}
+
+            <div class="pair-result pair-result-{{ pair.level }}">
+
+                <div>
+                    <strong>
+                        {{ pair.color1 }} & {{ pair.color2 }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span
+                        style="
+                            display: inline-block;
+                            width: 20px;
+                            height: 20px;
+                            background-color: {{ pair.simulated_hex1 }};
+                            border: 1px solid #999;
+                            vertical-align: middle;
+                        ">
+                    </span>
+
+                    <span
+                        style="
+                            display: inline-block;
+                            width: 20px;
+                            height: 20px;
+                            background-color: {{ pair.simulated_hex2 }};
+                            border: 1px solid #999;
+                            vertical-align: middle;
+                        ">
+                    </span>
+                </div>
+
+                <p>
+                    Jarak RGB:
+                    <strong>{{ pair.distance }}</strong>
+                </p>
+
+                <strong>{{ pair.label }}</strong>
+
+                <p>{{ pair.message }}</p>
+
+            </div>
+
+            <div class="divider"></div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
     <div class="analysis-empty" id="palette-empty">
-      <span class="analysis-icon">⌁</span>
-      <b>Belum ada analisis</b>
-      <small>Pilih warna, lalu klik Analisis palet.</small>
+
+        <span class="analysis-icon">⌁</span>
+
+        <b>Belum ada analisis</b>
+
+        <small>
+            Pilih warna, lalu klik Analisis palet.
+        </small>
+
+    </div>
+
+{% endif %}
     </div>
     <div class="info-tip analysis-tip"><span>✳</span><p>Prototype ini menggunakan jarak RGB sederhana sebagai heuristik, bukan standar WCAG atau jaminan aksesibilitas.</p></div>
   </aside>
