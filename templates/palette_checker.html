@@ -1,116 +1,153 @@
 {% extends "base.html" %}
 {% block title %}Palette Checker — WarnaKita{% endblock %}
+
 {% block content %}
+
 <section class="page-intro">
-  <a class="back-link" href="{{ url_for('home') }}">← Kembali ke Home</a>
-  <div class="page-title-row">
-    <span class="page-icon icon-pink"><img src="{{ url_for('static', filename='images/wb_palette.webp') }}" alt=""></span>
-    <div><div class="eyebrow">TOOL 03</div><h1>Palette Checker</h1></div>
-  </div>
-  <p>Periksa apakah pasangan warna berpotensi sulit dibedakan.</p>
+    <a class="back-link" href="{{ url_for('home') }}">← Kembali ke Home</a>
+
+    <div class="page-title-row">
+        <span class="page-icon icon-pink">
+            <img src="{{ url_for('static', filename='images/wb_palette.webp') }}" alt="">
+        </span>
+        <div>
+            <div class="eyebrow">TOOL 03</div>
+            <h1>Palette Checker</h1>
+        </div>
+    </div>
+
+    <p>Periksa apakah pasangan warna berpotensi sulit dibedakan.</p>
 </section>
 
+
 <form class="workspace palette-layout" method="post">
-  <section class="surface-card">
-    <div class="card-heading">
-      <div><h2>Palet warna kamu</h2><p>Pilih 2–6 warna untuk dianalisis.</p></div>
-      <span class="step-tag">LANGKAH 01</span>
-    </div>
 
-    <div class="palette-inputs" id="palette-inputs">
-      {% for color in selected_colors %}
-      <div class="palette-input">
-        <input type="color" name="colors" value="{{ color }}" aria-label="Pilih warna palet">
-        <span class="hex-label">{{ color }}</span>
-        <button type="button" class="remove-color" aria-label="Hapus warna">×</button>
-      </div>
-      {% endfor %}
-    </div>
+    <!-- INPUT WARNA -->
+    <section class="surface-card">
 
-    <button type="button" class="btn btn-secondary btn-small add-color-button" id="add-color">＋ Tambah warna</button>
+        <div class="card-heading">
+            <div>
+                <h2>Palet warna kamu</h2>
+                <p>Pilih 2–6 warna untuk dianalisis.</p>
+            </div>
+            <span class="step-tag">LANGKAH 01</span>
+        </div>
 
-    <div class="divider"></div>
+        <div class="palette-inputs" id="palette-inputs">
 
-    <label class="field-label" for="cvd-type">Simulasikan untuk</label>
-    <select id="cvd-type" name="cvd_type" class="select-control">
-      <option value="protanopia">Protanopia</option>
-      <option value="deuteranopia" selected>Deuteranopia</option>
-      <option value="tritanopia">Tritanopia</option>
-    <label class="field-label" for="cvd-type">
-    Simulasikan untuk
-</label>
+            {% for color in selected_colors %}
+            <div class="palette-input">
 
-<select id="cvd-type" name="cvd_type" class="select-control">
+                <input
+                    type="color"
+                    name="colors"
+                    value="{{ color }}"
+                    aria-label="Pilih warna palet"
+                >
 
-    <option value="protanopia"
-        {% if selected_cvd == 'protanopia' %}selected{% endif %}>
-        Protanopia
-    </option>
+                <span class="hex-label">{{ color }}</span>
 
-    <option value="deuteranopia"
-        {% if selected_cvd == 'deuteranopia' %}selected{% endif %}>
-        Deuteranopia
-    </option>
-
-    <option value="tritanopia"
-        {% if selected_cvd == 'tritanopia' %}selected{% endif %}>
-        Tritanopia
-    </option>
-
-</select>
-
-    <button class="btn btn-primary palette-submit" type="submit">Analisis palet ↗</button>
-  </section>
-
-  <aside class="surface-card analysis-card">
-    <div class="card-heading">
-      <div><h2>Hasil analisis</h2><p>Pasangan warna setelah simulasi.</p></div>
-      <span class="step-tag">HASIL</span>
-    </div>
-    {% if analyzed %}
-
-    <div class="analysis-results">
-
-        <h3>Hasil Simulasi Warna</h3>
-
-        <p>
-            Jenis simulasi:
-            <strong>{{ selected_cvd|capitalize }}</strong>
-        </p>
-
-        {% for color in simulated_colors %}
-
-            <div class="simulated-color">
-
-                <span
-                    style="
-                        display: inline-block;
-                        width: 24px;
-                        height: 24px;
-                        background-color: {{ color.simulated_hex }};
-                        border: 1px solid #999;
-                        vertical-align: middle;
-                    ">
-                </span>
-
-                <span>
-                    Warna asli: {{ color.original_hex }}
-                </span>
-
-                <span>
-                    Hasil simulasi: {{ color.simulated_hex }}
-                </span>
+                <button
+                    type="button"
+                    class="remove-color"
+                    aria-label="Hapus warna"
+                >×</button>
 
             </div>
+            {% endfor %}
 
-        {% endfor %}
+        </div>
 
+        <button
+            type="button"
+            class="btn btn-secondary btn-small add-color-button"
+            id="add-color"
+        >＋ Tambah warna</button>
 
         <div class="divider"></div>
 
-        <h3>Perbandingan Pasangan Warna</h3>
+        <!-- PILIH JENIS CVD -->
+        <label class="field-label" for="cvd-type">
+            Simulasikan untuk
+        </label>
 
-        {% for pair in pair_results %}
+        <select id="cvd-type" name="cvd_type" class="select-control">
+
+            <option value="protanopia"
+                {% if selected_cvd == 'protanopia' %}selected{% endif %}>
+                Protanopia
+            </option>
+
+            <option value="deuteranopia"
+                {% if selected_cvd == 'deuteranopia' %}selected{% endif %}>
+                Deuteranopia
+            </option>
+
+            <option value="tritanopia"
+                {% if selected_cvd == 'tritanopia' %}selected{% endif %}>
+                Tritanopia
+            </option>
+
+        </select>
+
+        <button class="btn btn-primary palette-submit" type="submit">
+            Analisis palet ↗
+        </button>
+
+    </section>
+
+
+    <!-- HASIL ANALISIS -->
+    <aside class="surface-card analysis-card">
+
+        <div class="card-heading">
+            <div>
+                <h2>Hasil analisis</h2>
+                <p>Pasangan warna setelah simulasi.</p>
+            </div>
+            <span class="step-tag">HASIL</span>
+        </div>
+
+
+        {% if analyzed %}
+
+        <div class="analysis-results">
+
+            <h3>Hasil Simulasi Warna</h3>
+
+            <p>
+                Jenis simulasi:
+                <strong>{{ selected_cvd|capitalize }}</strong>
+            </p>
+
+            <!-- HASIL SIMULASI SETIAP WARNA -->
+            {% for color in simulated_colors %}
+
+            <div class="simulated-color">
+
+                <input
+                    type="color"
+                    class="result-swatch"
+                    value="{{ color.simulated_hex }}"
+                    disabled
+                    aria-label="Warna hasil simulasi"
+                >
+
+                <span>Warna asli: {{ color.original_hex }}</span>
+
+                <span>Hasil simulasi: {{ color.simulated_hex }}</span>
+
+            </div>
+
+            {% endfor %}
+
+
+            <div class="divider"></div>
+
+            <h3>Perbandingan Pasangan Warna</h3>
+
+            <!-- HASIL PERBANDINGAN PASANGAN -->
+            {% for pair in pair_results %}
 
             <div class="pair-result pair-result-{{ pair.level }}">
 
@@ -121,27 +158,23 @@
                 </div>
 
                 <div>
-                    <span
-                        style="
-                            display: inline-block;
-                            width: 20px;
-                            height: 20px;
-                            background-color: {{ pair.simulated_hex1 }};
-                            border: 1px solid #999;
-                            vertical-align: middle;
-                        ">
-                    </span>
 
-                    <span
-                        style="
-                            display: inline-block;
-                            width: 20px;
-                            height: 20px;
-                            background-color: {{ pair.simulated_hex2 }};
-                            border: 1px solid #999;
-                            vertical-align: middle;
-                        ">
-                    </span>
+                    <input
+                        type="color"
+                        class="result-swatch"
+                        value="{{ pair.simulated_hex1 }}"
+                        disabled
+                        aria-label="Warna pertama hasil simulasi"
+                    >
+
+                    <input
+                        type="color"
+                        class="result-swatch"
+                        value="{{ pair.simulated_hex2 }}"
+                        disabled
+                        aria-label="Warna kedua hasil simulasi"
+                    >
+
                 </div>
 
                 <p>
@@ -157,28 +190,45 @@
 
             <div class="divider"></div>
 
-        {% endfor %}
+            {% endfor %}
 
-    </div>
+        </div>
 
-{% else %}
+        {% else %}
 
-    <div class="analysis-empty" id="palette-empty">
+        <!-- TAMPILAN SEBELUM ANALISIS -->
+        <div class="analysis-empty" id="palette-empty">
 
-        <span class="analysis-icon">⌁</span>
+            <span class="analysis-icon">⌁</span>
 
-        <b>Belum ada analisis</b>
+            <b>Belum ada analisis</b>
 
-        <small>
-            Pilih warna, lalu klik Analisis palet.
-        </small>
+            <small>
+                Pilih warna, lalu klik Analisis palet.
+            </small>
 
-    </div>
+        </div>
 
-{% endif %}
-    </div>
-    <div class="info-tip analysis-tip"><span>✳</span><p>Prototype ini menggunakan jarak RGB sederhana sebagai heuristik, bukan standar WCAG atau jaminan aksesibilitas.</p></div>
-  </aside>
+        {% endif %}
+
+
+        <!-- INFORMASI TAMBAHAN -->
+        <div class="info-tip analysis-tip">
+            <span>✳</span>
+            <p>
+                Prototype ini menggunakan jarak RGB sederhana
+                sebagai heuristik, bukan standar WCAG atau
+                jaminan aksesibilitas.
+            </p>
+        </div>
+
+    </aside>
+
 </form>
+
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/palette_checker.js') }}"></script>{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/palette_checker.js') }}"></script>
+{% endblock %}
