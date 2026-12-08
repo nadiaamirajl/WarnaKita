@@ -748,6 +748,23 @@ a { color: inherit; }
     border-left: 4px solid #16a34a;
 }
 
+
+/* WARNA HASIL SIMULASI */
+
+.result-swatch {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #999;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.result-swatch:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
 /* -------------------- COLOR REPLACER -------------------- */
 .replacer-layout { align-items: start; }
 .replacer-upload { min-height: 86px; }
