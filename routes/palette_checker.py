@@ -93,6 +93,44 @@ def simulate_palette(colors, cvd_type):
 
     return simulated_colors
 
+# 4. EVALUASI JARAK RGB
+# ==================================================
+
+def evaluate_distance(distance):
+
+    if distance < DIFFICULT_THRESHOLD:
+
+        return {
+            "level": "danger",
+            "label": "Berpotensi sulit dibedakan",
+            "message": (
+                "Kedua warna memiliki jarak RGB yang kecil "
+                "setelah simulasi CVD."
+            )
+        }
+
+    elif distance < CAUTION_THRESHOLD:
+
+        return {
+            "level": "warning",
+            "label": "Perlu diperhatikan",
+            "message": (
+                "Kedua warna mungkin masih sulit dibedakan "
+                "dalam kondisi tertentu."
+            )
+        }
+
+    else:
+
+        return {
+            "level": "success",
+            "label": "Relatif lebih mudah dibedakan",
+            "message": (
+                "Kedua warna memiliki jarak RGB yang lebih besar "
+                "setelah simulasi CVD."
+            )
+        }
+
 #ROUTE UTAMA
 @palette_bp.route("/palette-checker", methods=["GET", "POST"])
 def page():
