@@ -142,3 +142,9 @@ if (addButton && paletteInputs) {
     });
 
 }
+
+// 8. KONDISI AWAL
+// ========================================
+
+updateAddButton();
+updateRemoveButtons();
